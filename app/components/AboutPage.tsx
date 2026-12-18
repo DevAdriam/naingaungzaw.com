@@ -110,14 +110,16 @@ export default function AboutPage() {
               <ul className="pl-5 space-y-2 list-disc marker:text-foreground/40">
                 <li>
                   <strong className="text-foreground font-medium">SupaGym</strong>{" "}
-                  — a multi-tenant SaaS gym platform, currently live with ~20
-                  gym clients.
+                  — a multi-tenant SaaS gym operations platform (check-in,
+                  PT/membership lifecycles, POS, reporting), live with ~20 gym
+                  clients.
                 </li>
                 <li>
                   <strong className="text-foreground font-medium">
                     Mingalar Trip
                   </strong>{" "}
-                  — a multi-tenant hotel booking platform for Myanmar.
+                  — a multi-tenant hotel booking &amp; PMS platform for Myanmar
+                  with MMQR, uabpay, and card payment integrations.
                 </li>
               </ul>
               <p>

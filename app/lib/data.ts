@@ -1,3 +1,9 @@
+export type CaseStudy = {
+  overview: string;
+  architecture: Array<{ title: string; detail: string }>;
+  outcomes: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -10,6 +16,7 @@ export type Project = {
   link?: string;
   accent: string;
   cover?: string;
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
@@ -20,12 +27,12 @@ export const projects: Project[] = [
     role: "Lead Developer · Full Stack",
     year: "2026 — Present",
     blurb:
-      "A SaaS platform that turns a single-tenant gym product into a multi-tenant offering. I lead the whole build — API, web, mobile, deployments, and CI/CD — and we're live with ~20 gym clients.",
+      "A multi-tenant SaaS platform that turns a single-tenant gym product into an end-to-end gym operations suite. I lead the whole build — API, web, mobile, deployments, and CI/CD — live with ~20 gym clients.",
     highlights: [
-      "Designed the shared-DB + tenant_id architecture: 43 domain models scoped, request-level ALS for automatic tenant isolation.",
-      "Prisma middleware auto-scopes every query — feature code stays clean, isolation stays enforced.",
-      "Owning web (React Router 7), API (NestJS + Postgres), and mobile (Expo) end-to-end.",
-      "Wrote the Docker + CI/CD pipeline that ships every deploy.",
+      "Designed a shared-database multi-tenant architecture with request-scoped tenant context and automated ORM-level query isolation.",
+      "Built full gym operations end-to-end: QR & manual check-in, membership and personal-training (session & duration-based) package lifecycles, trainer assignments, POS item sales, and financial reporting.",
+      "Owning the Turborepo monorepo across web (React Router 7), API (NestJS + PostgreSQL), mobile (Expo), push & transactional email notifications, and Docker CI/CD.",
+      "Leading an incremental Clean/SOLID architecture migration using DDD patterns (value objects, strategy pattern, and unit-of-work) to keep domain rules maintainable at scale.",
       "Scaled to ~20 tenants; onboarding a new gym is a workflow, not an engineering task.",
     ],
     tags: [
@@ -34,12 +41,44 @@ export const projects: Project[] = [
       "PostgreSQL",
       "React Router 7",
       "Expo",
+      "Turborepo",
       "Multi-tenant",
       "Docker",
       "CI/CD",
     ],
     accent: "from-emerald-100 to-stone-100",
-    cover: "/projects/supagym.png",
+    cover: "/projects/supagym.webp",
+    caseStudy: {
+      overview:
+        "SupaGym evolved a single-tenant gym management system into a multi-tenant SaaS platform built for Myanmar fitness businesses. As Lead Developer, I architected the tenant isolation layer and own the full stack — backend API, admin web portal, member mobile app, and automated deployment pipelines.",
+      architecture: [
+        {
+          title: "Multi-Tenant Data Isolation",
+          detail:
+            "Shared-database architecture with request-scoped tenant context and automated ORM-level query scoping so feature code remains clean while preventing cross-tenant data leaks.",
+        },
+        {
+          title: "Modular Gym Operations",
+          detail:
+            "End-to-end workflows covering QR and manual check-in, session- and duration-based personal training packages, trainer assignment, POS item sales, and automated financial reporting.",
+        },
+        {
+          title: "Clean & SOLID Evolution",
+          detail:
+            "Incremental migration to Domain-Driven Design patterns — value objects, strategy pattern for package lifecycles, and transactional unit-of-work — keeping business rules testable without disrupting live tenants.",
+        },
+        {
+          title: "Unified Monorepo & Delivery",
+          detail:
+            "Turborepo monorepo coordinating NestJS API, React Router 7 web dashboard, and Expo mobile app with push/email notifications and Dockerized CI/CD.",
+        },
+      ],
+      outcomes: [
+        "Live in production serving ~20 gym clients on a single shared platform.",
+        "Turned new gym onboarding from an engineering deployment into a repeatable self-contained workflow.",
+        "Single engineering pipeline shipping web, mobile, and API updates reliably across all tenants.",
+      ],
+    },
   },
   {
     slug: "mingalar-trip-hotel-platform",
@@ -48,23 +87,56 @@ export const projects: Project[] = [
     role: "Lead Developer · Full Stack",
     year: "2026 — Present",
     blurb:
-      "Client product: a multi-tenant hotel booking platform for Myanmar. Guest-facing mobile app, hotel-admin and platform-admin dashboards, all sharing one NestJS API.",
+      "Client product: a multi-tenant hotel booking and property-operations platform for Myanmar. Guest mobile app, web portal, hotel-admin, and platform-admin dashboards all sharing one NestJS API.",
     highlights: [
-      "Turborepo monorepo — NestJS API, three React Router 7 admin apps, and an Expo guest app.",
-      "Shared UI kit (`@mingalar/web-shared`) drives all three dashboards from one source of truth.",
-      "Manual-proof booking flow: guests upload payment receipts, admins approve.",
-      "Bilingual content model (Myanmar + English) baked into the schema.",
+      "Turborepo monorepo unifying a NestJS API, three React Router 7 web apps (guest portal, hotel admin, platform admin) via a shared UI design system, and an Expo mobile app.",
+      "Integrated Myanmar online payment gateways (MMQR, uabpay, Card) with webhook verification, idempotent settlement, and mobile deep-link callbacks.",
+      "Built hotel PMS & financial workflows: room inventory holds, check-in/out & day-close, hotel POS charges, promotions, and automated payout batching.",
+      "Bilingual content model (Myanmar + English), fine-grained role-based access control (RBAC), real-time WebSockets, and push notifications baked in.",
     ],
     tags: [
       "NestJS",
       "Prisma",
+      "PostgreSQL",
       "React Router 7",
       "Expo",
       "Turborepo",
+      "Payment Gateways",
       "Multi-tenant",
     ],
     accent: "from-sky-100 to-stone-100",
-    cover: "/projects/mingalar-trip.png",
+    cover: "/projects/mingalar-trip.webp",
+    caseStudy: {
+      overview:
+        "Mingalar Trip is a multi-tenant hotel booking marketplace and property management platform built for Myanmar's hospitality market. I lead the full engineering build across the guest mobile app, public portal, hotel operations dashboard, platform admin console, and shared API.",
+      architecture: [
+        {
+          title: "Multi-App Monorepo",
+          detail:
+            "Single Turborepo housing the NestJS backend, three React Router 7 web applications backed by a shared UI component library, and an Expo mobile client.",
+        },
+        {
+          title: "Online Payment Orchestration",
+          detail:
+            "Integrated local Myanmar payment gateways (MMQR, uabpay, and card payments) with webhook verification, idempotent settlement, and mobile deep-link return flows.",
+        },
+        {
+          title: "Hospitality PMS & Financials",
+          detail:
+            "Real-time room inventory holds, check-in/check-out and day-close accounting, hotel POS folio charges, promotional pricing, and automated hotel payout batching.",
+        },
+        {
+          title: "Security & Localization",
+          detail:
+            "Fine-grained role-based access control separating platform operators from property staff, bilingual Myanmar/English schema support, WebSocket updates, and push notifications.",
+        },
+      ],
+      outcomes: [
+        "Unified marketplace booking and back-office hotel PMS into one cohesive platform.",
+        "Eliminated UI drift across three distinct web dashboards through a shared component system.",
+        "Delivered seamless end-to-end digital payment flows across QR, mobile wallets, and cards.",
+      ],
+    },
   },
   {
     slug: "gym-membership-supacart",
@@ -78,11 +150,11 @@ export const projects: Project[] = [
       "Trainer catalogue with per-trainer pricing.",
       "Multiple package types: flexible, consecutive, monthly.",
       "User point-wallet with realtime notifications on package purchases.",
-      "Cron-driven package expiry.",
+      "Automated scheduled jobs for package expiry.",
     ],
     tags: ["NestJS", "Prisma", "PostgreSQL", "Cron"],
     accent: "from-indigo-100 to-stone-100",
-    cover: "/projects/genesis-fitness.png",
+    cover: "/projects/genesis-fitness.webp",
   },
   {
     slug: "vo-internal-operation-system",
@@ -101,13 +173,33 @@ export const projects: Project[] = [
     ],
     tags: ["React", "TypeScript", "Tailwind", "shadcn/ui", "Design system"],
     accent: "from-stone-200 to-stone-100",
-    cover: "/projects/asdayone.png",
+    cover: "/projects/asdayone.webp",
+    caseStudy: {
+      overview:
+        "At Visible One (Hong Kong), I worked on the Product Team building an internal operations platform covering project management, scheduling, CRM, and HR. Beyond shipping core modules, I led a frontend architecture cleanup that accelerated delivery across the team.",
+      architecture: [
+        {
+          title: "Project Management & Calendar",
+          detail:
+            "Owned end-to-end delivery of complex scheduling views, task workflows, and cross-module state synchronization integrated with CRM and HR data.",
+        },
+        {
+          title: "Internal Component Library",
+          detail:
+            "Audited duplicated UI patterns across modules and extracted a composable, typed internal design system built on React, TypeScript, Tailwind, and shadcn/ui.",
+        },
+      ],
+      outcomes: [
+        "Shipped two major production releases across PJM, Calendar, CRM, and HR modules.",
+        "Reusable component architecture enabled the product team to deliver subsequent modules ~10× faster.",
+      ],
+    },
   },
   {
     slug: "erp-vape-distribution",
     title: "ERP System — Vape Distribution",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2024",
     blurb:
       "Full ERP for one of the largest vape distributors — stock, warehouses, CRM, POS, and event-driven reporting.",
@@ -124,7 +216,7 @@ export const projects: Project[] = [
     slug: "membership-apple-reseller",
     title: "Membership System — Apple Device Reseller",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2023",
     blurb:
       "Loyalty and membership backend for an Apple reseller — OTP auth, tiered rewards, and coupon lifecycle.",
@@ -132,7 +224,7 @@ export const projects: Project[] = [
       "Phone-number + OTP authentication flow.",
       "Tier progression (Gold / Silver / Platinum / Diamond) driven by lifetime spend.",
       "Birthday-month rewards + tier-scoped discount coupons.",
-      "Cron jobs for coupon and reward expiry.",
+      "Automated scheduled jobs for coupon and reward expiry.",
     ],
     tags: ["NestJS", "Prisma", "PostgreSQL", "Nginx"],
     accent: "from-neutral-200 to-stone-100",
@@ -141,13 +233,13 @@ export const projects: Project[] = [
     slug: "pos-system",
     title: "Point of Sale (POS)",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2024",
     blurb:
       "Multi-branch POS with per-branch credentials, admin dashboards, and staff permissioning.",
     highlights: [
       "Per-branch login credentials issued from the central dashboard.",
-      "Cart & checkout flow tied into the ERP stock model.",
+      "Cart and checkout workflows integrated with real-time ERP inventory management.",
       "8+ analytics charts per dashboard section (SKU / CRM / POS).",
       "Fine-grained staff account and permission management.",
     ],
@@ -158,7 +250,7 @@ export const projects: Project[] = [
     slug: "fary-taxi-finance",
     title: "Fary Taxi — Driver Finance Dashboard",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2024",
     blurb:
       "Golang microservices powering a driver-facing wallet and finance admin panel for a taxi platform.",
@@ -175,7 +267,7 @@ export const projects: Project[] = [
     slug: "fary-landing",
     title: "Fary — Landing & Booking Core",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2024",
     blurb:
       "Backend for the Fary rider experience — nearby-car search, booking, reverse geocoding, and rate limiting.",
@@ -192,7 +284,7 @@ export const projects: Project[] = [
     slug: "gym-membership-xsphere",
     title: "Gym Membership — Xsphere client",
     company: "Xsphere",
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     year: "2023",
     blurb:
       "Earlier gym-membership backend delivered at Xsphere — trainers, tiered packages, wallet points.",
@@ -200,7 +292,7 @@ export const projects: Project[] = [
       "Trainer catalogue and per-trainer pricing.",
       "Flexible / consecutive / monthly package scheduling.",
       "Point-wallet with realtime notifications.",
-      "Cron-based package expiry.",
+      "Automated scheduled jobs for package expiry.",
     ],
     tags: ["NestJS", "Prisma", "MySQL"],
     accent: "from-fuchsia-100 to-stone-100",
@@ -356,7 +448,7 @@ export const experience = [
       "Full stack role on the Product team, mainly working the frontend side of Visible One's internal operations platform. Owned PJM and Calendar modules, plus CRM and HR features. Analysed the codebase and pulled a reusable component layer out of it — the team shipped subsequent modules ~10× faster. Delivered two production releases before moving on.",
   },
   {
-    role: "jr. Backend Developer",
+    role: "Junior Backend Developer",
     company: "Xsphere",
     period: "Aug 2023 — Feb 2025",
     location: "Yangon, Myanmar",

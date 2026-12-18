@@ -52,6 +52,7 @@ export default async function Image() {
       >
         <img
           src={constellationDataUrl}
+          alt=""
           width={1200}
           height={630}
           style={{

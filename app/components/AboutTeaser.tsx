@@ -34,8 +34,8 @@ export default function AboutTeaser() {
               className="object-cover"
             />
           </motion.div>
-          <p className="text-[12px] uppercase tracking-[0.15em] text-muted mb-4">
-            About
+          <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-muted mb-4">
+            03 / Background
           </p>
           <SplitReveal
             as="h2"
@@ -77,15 +77,15 @@ export default function AboutTeaser() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-6 max-w-xl">
+          <div className="mt-10 grid grid-cols-3 border-y border-border divide-x divide-border max-w-xl">
             {stats.map((s) => (
-              <div key={s.label}>
+              <div key={s.label} className="py-5 px-4 first:pl-0 last:pr-0">
                 <CountUp
                   end={s.value}
                   suffix={s.suffix}
-                  className="block text-3xl md:text-4xl font-display italic"
+                  className="block text-3xl md:text-4xl font-sans font-medium tracking-tight tabular-nums"
                 />
-                <div className="text-[12px] uppercase tracking-wider text-muted mt-2">
+                <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted mt-1.5">
                   {s.label}
                 </div>
               </div>

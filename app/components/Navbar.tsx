@@ -8,6 +8,7 @@ import ScrambleText from "./ScrambleText";
 
 const links = [
   { href: "/work", label: "Work" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/cv", label: "Resume" },
   { href: "/contact", label: "Contact" },
@@ -77,13 +78,23 @@ export default function Navbar() {
           })}
         </nav>
 
-        <Link
-          href="/contact"
-          className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium bg-foreground text-background rounded-full px-4 py-2 hover:opacity-90 transition-opacity"
-        >
-          Get in touch
-          <span aria-hidden>→</span>
-        </Link>
+        <div className="hidden md:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+            aria-label="Open command palette"
+            className="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-3 py-2 text-[11px] font-mono text-muted hover:text-foreground hover:border-foreground/30 transition-colors cursor-pointer"
+          >
+            <span>⌘K</span>
+          </button>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium bg-foreground text-background rounded-full px-4 py-2 hover:opacity-90 transition-opacity"
+          >
+            Get in touch
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
 
         <button
           type="button"

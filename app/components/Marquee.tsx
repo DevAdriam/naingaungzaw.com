@@ -91,9 +91,9 @@ export default function Marquee() {
 
   return (
     <section className="border-y border-border bg-card py-10 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-6 mb-6">
-        <p className="text-[12px] uppercase tracking-[0.15em] text-muted">
-          Tools I work with day to day
+      <div className="mx-auto max-w-6xl px-6 mb-6 flex items-center justify-between">
+        <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-muted">
+          01 / Toolchain — Day to day
         </p>
       </div>
       <div ref={wrapRef} className="marquee">
@@ -101,7 +101,7 @@ export default function Marquee() {
           {[...skills, ...skills].map((s, i) => (
             <span
               key={i}
-              className="text-2xl md:text-3xl font-display italic text-foreground/80 whitespace-nowrap"
+              className="text-xl md:text-2xl font-sans font-medium tracking-tight text-foreground/80 whitespace-nowrap"
             >
               {s}
             </span>
@@ -111,7 +111,7 @@ export default function Marquee() {
           {[...skills, ...skills].map((s, i) => (
             <span
               key={i}
-              className="text-2xl md:text-3xl font-display italic text-foreground/80 whitespace-nowrap"
+              className="text-xl md:text-2xl font-sans font-medium tracking-tight text-foreground/80 whitespace-nowrap"
             >
               {s}
             </span>

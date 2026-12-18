@@ -24,7 +24,7 @@ export default function FeaturedProjects() {
       const track = trackRef.current;
 
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const distance = () => track.scrollWidth - window.innerWidth + 48;
 
         const tween = gsap.to(track, {
@@ -61,8 +61,8 @@ export default function FeaturedProjects() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex items-end justify-between mb-14">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.15em] text-muted mb-4">
-              Selected work
+            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-muted mb-4">
+              02 / Selected Work
             </p>
             <h2 className="max-w-2xl text-4xl md:text-5xl leading-[1.05] tracking-tight font-medium">
               Systems I&apos;ve shipped from{" "}

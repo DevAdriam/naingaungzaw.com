@@ -19,6 +19,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-instrument);
+  --font-myanmar: var(--font-myanmar);
 }
 
 html {
@@ -37,6 +38,11 @@ body {
   font-family: var(--font-display), Georgia, serif;
   font-feature-settings: "ss01";
   letter-spacing: -0.03em;
+}
+
+.font-myanmar {
+  font-family: var(--font-myanmar), var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.95;
 }
 
 .marquee {

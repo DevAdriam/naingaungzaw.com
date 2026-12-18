@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -27,7 +27,7 @@ const groups: Array<{ company: Project["company"]; label: string; note: string }
   {
     company: "Xsphere",
     label: "Xsphere",
-    note: "Aug 2023 — Feb 2025 · jr. Backend Developer",
+    note: "Aug 2023 — Feb 2025 · Junior Backend Developer",
   },
   {
     company: "Personal",
@@ -36,25 +36,31 @@ const groups: Array<{ company: Project["company"]; label: string; note: string }
   },
 ];
 
+type Filter = "All" | Project["company"];
+
+const filters: Filter[] = ["All", "Supacart", "Visible One", "Xsphere", "Personal"];
+
 export default function WorkGrid() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] = useState<Filter>("All");
 
   useGSAP(
     () => {
       if (!rootRef.current) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cards = rootRef.current.querySelectorAll<HTMLElement>("[data-work-card]");
 
       const batchCleanup = ScrollTrigger.batch(cards, {
-        start: "top 88%",
+        start: "top 92%",
         onEnter: (els) =>
           gsap.fromTo(
             els,
-            { autoAlpha: 0, y: 40 },
+            { autoAlpha: 0, y: 28 },
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.9,
-              stagger: 0.09,
+              duration: 0.7,
+              stagger: 0.07,
               ease: "power3.out",
               overwrite: true,
             }
@@ -65,7 +71,7 @@ export default function WorkGrid() {
         batchCleanup.forEach((st) => st.kill());
       };
     },
-    { scope: rootRef }
+    { scope: rootRef, dependencies: [activeFilter] }
   );
 
   return (
@@ -91,13 +97,53 @@ export default function WorkGrid() {
             <span className="font-display italic text-muted">shipped</span> so far.
           </SplitReveal>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-            Grouped by where the work lived — the agency, my last full-time
-            role, and personal projects I keep coming back to.
+            Grouped by where the work lived — products I lead at Supacart,
+            previous roles at Visible One and Xsphere, and personal projects
+            built in public.
           </p>
+
+          <div
+            role="tablist"
+            aria-label="Filter projects by company"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {filters.map((f) => {
+              const count =
+                f === "All"
+                  ? projects.length
+                  : projects.filter((p) => p.company === f).length;
+              const isActive = activeFilter === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(f)}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-foreground text-background"
+                      : "border border-border bg-card text-muted hover:text-foreground hover:border-foreground/30"
+                  }`}
+                >
+                  <span>{f}</span>
+                  <span
+                    className={`text-[11px] tabular-nums ${
+                      isActive ? "text-background/70" : "text-muted/70"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
 
-        <div className="mt-20 space-y-24">
-          {groups.map((g) => {
+        <div className="mt-16 space-y-24">
+          {groups
+            .filter((g) => activeFilter === "All" || g.company === activeFilter)
+            .map((g) => {
             const items = projects.filter((p) => p.company === g.company);
             if (items.length === 0) return null;
             return (

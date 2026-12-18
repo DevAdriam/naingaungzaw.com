@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif, Noto_Sans_Myanmar } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { site, jsonLdPerson } from "./lib/site";
 import CursorFollower from "./components/CursorFollower";
+import CommandPalette from "./components/CommandPalette";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +16,12 @@ const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+});
+
+const notoMyanmar = Noto_Sans_Myanmar({
+  variable: "--font-myanmar",
+  subsets: ["myanmar"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -31,6 +38,9 @@ export const metadata: Metadata = {
   applicationName: `${site.name} · Portfolio`,
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: `${site.name} — Blog RSS` }],
+    },
   },
   openGraph: {
     type: "website",
@@ -67,10 +77,6 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/profile.jpg", type: "image/jpeg" },
-    ],
     apple: [{ url: "/profile.jpg", sizes: "180x180", type: "image/jpeg" }],
   },
   category: "technology",
@@ -89,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${instrument.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${instrument.variable} ${notoMyanmar.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script
@@ -98,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <div className="grain" aria-hidden />
         <CursorFollower />
+        <CommandPalette />
         {children}
         <Analytics />
       </body>
