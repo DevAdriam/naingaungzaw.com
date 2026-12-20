@@ -8,7 +8,10 @@ export type DiagramId =
   | "redis-resilience"
   | "timezone-cron-pipeline"
   | "db-index-pool"
-  | "strangler-refactor";
+  | "strangler-refactor"
+  | "openapi-sdk-sync"
+  | "multibranch-evolution"
+  | "bounded-contexts-booking";
 
 type Props = {
   id: DiagramId;
@@ -643,6 +646,194 @@ function StranglerRefactorDiagram() {
   );
 }
 
+function OpenApiSdkDiagram() {
+  return (
+    <svg
+      viewBox="0 0 760 275"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Standard Schema to OpenAPI 3.0 and committed generated SDKs for web and mobile diagram"
+    >
+      <ArrowDef id="arrow-oas" />
+
+      <rect x="16" y="84" width="166" height="96" rx="10" fill="#ffffff" stroke="#0a0a0a" strokeWidth="1.2" />
+      <text x="99" y="114" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0a0a0a">
+        API Standard Schema
+      </text>
+      <text x="99" y="134" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#737373">
+        Zod Request + Envelope
+      </text>
+      <text x="99" y="152" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#525252">
+        0ms SWC Build Cost
+      </text>
+
+      <line x1="182" y1="132" x2="236" y2="132" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-oas)" />
+
+      <rect x="238" y="84" width="170" height="96" rx="10" fill="#0a0a0a" />
+      <text x="323" y="114" textAnchor="middle" fontSize="11" fontWeight="600" fill="#fafaf9">
+        In-Process OpenAPI 3.0
+      </text>
+      <text x="323" y="134" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#d4d4d4">
+        Single Spec Source
+      </text>
+      <text x="323" y="152" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#a3a3a3">
+        CI Zero-Drift Gate
+      </text>
+
+      <path d="M 408 112 C 446 112, 446 66, 488 66" fill="none" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-oas)" />
+      <path d="M 408 152 C 446 152, 446 198, 488 198" fill="none" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-oas)" />
+
+      <rect x="490" y="28" width="250" height="76" rx="10" fill="#ffffff" stroke="#0a0a0a" strokeWidth="1.2" />
+      <text x="615" y="56" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0a0a0a">
+        Web App (Committed SDK)
+      </text>
+      <text x="615" y="76" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#737373">
+        Isolated Docker Build Ready
+      </text>
+
+      <rect x="490" y="160" width="250" height="76" rx="10" fill="#ffffff" stroke="#0a0a0a" strokeWidth="1.2" />
+      <text x="615" y="188" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0a0a0a">
+        Mobile App (Committed SDK)
+      </text>
+      <text x="615" y="208" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#737373">
+        Isolated Cloud Build (EAS) Ready
+      </text>
+    </svg>
+  );
+}
+
+function MultiBranchDiagram() {
+  return (
+    <svg
+      viewBox="0 0 760 280"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Multi-tenant to multi-branch hierarchy with contract access snapshots and offline replay diagram"
+    >
+      <ArrowDef id="arrow-mb" />
+
+      <rect x="24" y="24" width="712" height="62" rx="10" fill="#0a0a0a" />
+      <text x="380" y="51" textAnchor="middle" fontSize="11" fontWeight="600" fill="#fafaf9">
+        Organization / Tenant Scope
+      </text>
+      <text x="380" y="70" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#d4d4d4">
+        Shared Member Identity · Tenant Timezone · Billing Owner · Global Catalog Pricing
+      </text>
+
+      <line x1="160" y1="86" x2="160" y2="128" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-mb)" />
+      <line x1="380" y1="86" x2="380" y2="128" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-mb)" />
+      <line x1="600" y1="86" x2="600" y2="128" stroke="#0a0a0a" strokeWidth="1.2" markerEnd="url(#arrow-mb)" />
+
+      {[
+        { x: 24, title: "Branch A (MAIN)", sub: "Legacy NULL → MAIN" },
+        { x: 264, title: "Branch B (Active)", sub: "Scoped POS & Stock" },
+        { x: 504, title: "Branch C (Future)", sub: "Auto-included if ALL" },
+      ].map((b) => (
+        <g key={b.title}>
+          <rect x={b.x} y="130" width="232" height="66" rx="10" fill="#ffffff" stroke="#0a0a0a" strokeWidth="1.2" />
+          <text x={b.x + 116} y="158" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0a0a0a">
+            {b.title}
+          </text>
+          <text x={b.x + 116} y="177" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#737373">
+            {b.sub}
+          </text>
+        </g>
+      ))}
+
+      <rect x="24" y="218" width="712" height="40" rx="8" fill="#fafaf9" stroke="#0a0a0a" strokeOpacity="0.25" strokeDasharray="4 4" />
+      <text x="380" y="242" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#525252">
+        Access Snapshot (ALL / SELECTED / SINGLE) · Offline Queue Revalidates Actor &amp; Branch on Replay
+      </text>
+    </svg>
+  );
+}
+
+function BoundedContextsDiagram() {
+  return (
+    <svg
+      viewBox="0 0 760 280"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Separated booking lifecycle, payment state, and platform settlement bounded contexts diagram"
+    >
+      <ArrowDef id="arrow-bc" />
+
+      {[
+        {
+          x: 20,
+          title: "1. Booking Lifecycle",
+          lines: ["Requested → Awaiting Pay", "Confirmed → Checked In", "Checked Out / No-Show"],
+          dark: false,
+        },
+        {
+          x: 272,
+          title: "2. Payment State",
+          lines: ["Not Due → Due", "Gateway Verified", "Reimbursement (Separate)"],
+          dark: true,
+        },
+        {
+          x: 524,
+          title: "3. Settlement & Payout",
+          lines: ["Platform Collection", "Immutable Payout Snapshot", "Partner Batch (Read-Only)"],
+          dark: false,
+        },
+      ].map((col, idx) => (
+        <g key={col.title}>
+          <rect
+            x={col.x}
+            y="42"
+            width="216"
+            height="148"
+            rx="12"
+            fill={col.dark ? "#0a0a0a" : "#ffffff"}
+            stroke="#0a0a0a"
+            strokeWidth="1.2"
+          />
+          <text
+            x={col.x + 108}
+            y="72"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="600"
+            fill={col.dark ? "#fafaf9" : "#0a0a0a"}
+          >
+            {col.title}
+          </text>
+          {col.lines.map((line, i) => (
+            <text
+              key={line}
+              x={col.x + 108}
+              y={104 + i * 24}
+              textAnchor="middle"
+              fontSize="9.5"
+              fontFamily="monospace"
+              fill={col.dark ? "#d4d4d4" : "#525252"}
+            >
+              {line}
+            </text>
+          ))}
+          {idx < 2 && (
+            <line
+              x1={col.x + 216}
+              y1="116"
+              x2={col.x + 250}
+              y2="116"
+              stroke="#0a0a0a"
+              strokeWidth="1.2"
+              markerEnd="url(#arrow-bc)"
+            />
+          )}
+        </g>
+      ))}
+
+      <rect x="20" y="216" width="720" height="40" rx="8" fill="#fafaf9" stroke="#0a0a0a" strokeOpacity="0.25" strokeDasharray="4 4" />
+      <text x="380" y="240" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#525252">
+        Append-Only Lifecycle Events · Platform-Collected Funds Never Mix with Front-Desk Cash
+      </text>
+    </svg>
+  );
+}
+
 export default function BlogDiagram({ id, caption, lang }: Props) {
   return (
     <figure className="my-8 rounded-2xl border border-border bg-card p-5 sm:p-6">
@@ -659,6 +850,9 @@ export default function BlogDiagram({ id, caption, lang }: Props) {
         {id === "timezone-cron-pipeline" && <TimezoneCronDiagram />}
         {id === "db-index-pool" && <DbIndexPoolDiagram />}
         {id === "strangler-refactor" && <StranglerRefactorDiagram />}
+        {id === "openapi-sdk-sync" && <OpenApiSdkDiagram />}
+        {id === "multibranch-evolution" && <MultiBranchDiagram />}
+        {id === "bounded-contexts-booking" && <BoundedContextsDiagram />}
       </div>
       <figcaption
         className={`mt-4 pt-3 border-t border-border text-[13px] text-muted ${

@@ -2,6 +2,7 @@ import { postsPart1 } from "./posts/part1";
 import { postsPart2 } from "./posts/part2";
 import { postsPart3 } from "./posts/part3";
 import { postsPart4 } from "./posts/part4";
+import { postsPart5 } from "./posts/part5";
 import type { BlogLang, BlogPost } from "./posts/types";
 
 export type {
@@ -13,6 +14,7 @@ export type {
 } from "./posts/types";
 
 export const posts: BlogPost[] = [
+  ...postsPart5,
   ...postsPart1,
   ...postsPart2,
   ...postsPart3,
